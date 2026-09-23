@@ -1,5 +1,6 @@
 {
-  "schema_version": 1,
-  "image": {"base_url": "https://yunwu.ai/v1", "model": "gpt-image-2", "key_ref": "image"},
-  "vision": {"base_url": "https://api.siliconflow.cn/v1", "model": "SELECT_ACTUAL_VISION_MODEL", "key_ref": "vision"}
+  "base_url": "https://yunwuapi.cc/v1",
+  "model": "gpt-image-2.5",
+  "api_key": "REPLACE_ONLY_IN_PRIVATE_LOCAL_CONFIG",
+  "allow_fake_dns": false
 }

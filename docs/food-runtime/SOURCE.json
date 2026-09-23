@@ -1,0 +1,94 @@
+{
+  "repository": "https://github.com/wp746/PP-Food-Runtime-001",
+  "ref": "main",
+  "commit": "a52e5d46de189f5e9752a099498956cf392de4c6",
+  "version": "1.0.0",
+  "read_at": "2026-09-06",
+  "status": "RULES_STUDIED_RUNTIME_MIGRATION_PENDING",
+  "files": [
+    {
+      "path": "VERSION",
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+    },
+    {
+      "path": "README.md",
+      "sha256": "897b677855e067767fc12b6b4d833049e0e3a029d47099306d7ad04634bfd8d0"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "759ead4cf26c0ce69080ad7acc51484929632427e79c057a20c5c1ceafa19537"
+    },
+    {
+      "path": "RUNTIME_CORE.md",
+      "sha256": "0c560632ae3aeae9f515778e26be763c1edf9c7ca9ba360d3435a86cf0c7fe61"
+    },
+    {
+      "path": "SETUP_GATE.md",
+      "sha256": "0dcb1e0d9baa7396088c0b9a7c0827ca34a45b5ba2deda341671beefc820657e"
+    },
+    {
+      "path": "STARTUP_PROTOCOL.md",
+      "sha256": "0ae4f807ea00adcd0947592bb672d95e6849acc58a21971ace352645d844b1fc"
+    },
+    {
+      "path": "EXECUTION_MODES.md",
+      "sha256": "d6131dc301ac93a7a15b337197de9fcd2433d42f11a51ae8683e83d498e8595b"
+    },
+    {
+      "path": "CURRENT_JOB_ISOLATION.md",
+      "sha256": "a041b9f455e2f0dc3c9da10deb47fc11559ec85d91438133f19bbfcc9273ba23"
+    },
+    {
+      "path": "PROMPT_COMPILER.md",
+      "sha256": "3a8e40329edcbfba004efd78a8500ff95a06cfc4307f65b3d18d8900c640e013"
+    },
+    {
+      "path": "QC_GATE.md",
+      "sha256": "e9eca7395968e59e70c48aa83f392ebbcb4ac41f5f5f4a9068ab2cfccf91c711"
+    },
+    {
+      "path": "RETRY_POLICY.md",
+      "sha256": "d3bea89e6566f7a95773eb226e0d5c7b822eb5d2666e0aade6cc5168a02623f2"
+    },
+    {
+      "path": "B_KV_VISUAL_DIRECTOR.md",
+      "sha256": "4e19383c0a9dc3458af5ed18757fdc8afa4a18e9d75421d68510bc4dae280947"
+    },
+    {
+      "path": "B_KV_CREATIVE_BOARD.md",
+      "sha256": "993fbc41860c8698b636ca7b2a42f034d671c62f5d69e96ed9214b9f8dca5cf9"
+    },
+    {
+      "path": "B_KV_VISUAL_AUDITION.md",
+      "sha256": "6e3f08c23e0c1170ba1d6650e5c8b258b5c994ac4acd89b0174889a0d42ebbbd"
+    },
+    {
+      "path": "executors/A_EXECUTOR.md",
+      "sha256": "70ff4ed8591356fe0739eb7b54f2b9f668af998b67ae457bb4415316c9f8ab4f"
+    },
+    {
+      "path": "executors/B_EXECUTOR.md",
+      "sha256": "17e595974bbf54e088dba35bcfaf1201a76b476d3ba0073b6c6e1cfd639595ad"
+    },
+    {
+      "path": "executors/A_CONTRACT_TEMPLATE.md",
+      "sha256": "9c156324da8e4cd62444e6dc51148f0d1d077c7f687110d922a3f6f973970b9e"
+    },
+    {
+      "path": "executors/B_CONTRACT_TEMPLATE.md",
+      "sha256": "95170485a10565bd0f80d631b81923a39477cd6ba7811b8633d30501945c4322"
+    },
+    {
+      "path": "category_profiles/CATEGORY_PROFILES.yaml",
+      "sha256": "3e9712d4ea7deb7f9eab1a55fe91ba8fe0929fb970e1abd5924763ad35c861c2"
+    },
+    {
+      "path": "docs/PRODUCTION_V1.md",
+      "sha256": "ab302a250a9189eada08bea5acd2285bab3c8b32428e5908600a61c0b6cbbb7c"
+    },
+    {
+      "path": "docs/PRODUCTION_V1_RC3.md",
+      "sha256": "697b93f4dc3763369d22f4a0e73556c14317b00eacb214cca1e8d4fe514376bf"
+    }
+  ]
+}

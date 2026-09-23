@@ -1,5 +1,9 @@
 # 聚合接口与来源
 
+## v0.2 工作台云雾单模型路径
+
+工作台只配置云雾图像模型。带参考图的请求走 JSON `/images/edits`，每张图放在 `images[].image_url` 完整 Base64 Data URL；纯文字走 `/images/generations`。公开的 [云雾 gpt-image-2.5 编辑接口](https://s.apifox.cn/apidoc/docs-site/5427167/api-513297453) 不能替代当前账号实测。2026-09-23 账号 `/models` 没列出 2.5，一笔实际编辑返回 HTTP 503 且结果未知；因此不要把工作台显示的模型名称解读成可用认证。旧 CLI 双角色供应商合同在下文仅作兼容记录。
+
 核查日期：2026-09-05。未调用用户真实账号，未复制旧项目私有配置。
 
 - GPT Image 2 官方支持生成/编辑，本核心使用 `/images/generations` 和 multipart `/images/edits`，不把它当文字对话模型；不传 `input_fidelity`。[OpenAI 图像指南](https://developers.openai.com/api/docs/guides/image-generation)

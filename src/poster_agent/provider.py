@@ -39,10 +39,10 @@ def public_https(url: str, fake_dns_hosts=frozenset()) -> list[str]:
     return list(dict.fromkeys(x[4][0] for x in addresses))
 
 
-def http(url: str, body: bytes | None = None, headers: dict | None = None, fake_dns_hosts=frozenset()) -> tuple[bytes, dict]:
+def http(url: str, body: bytes | None = None, headers: dict | None = None, fake_dns_hosts=frozenset(), timeout=180) -> tuple[bytes, dict]:
     addresses = public_https(url,fake_dns_hosts)
     parsed=urlsplit(url)
-    conn=http_client.HTTPSConnection(parsed.hostname,parsed.port or 443,timeout=180)
+    conn=http_client.HTTPSConnection(parsed.hostname,parsed.port or 443,timeout=timeout)
     # Pin the checked address; TLS verification/SNI and Host still use the original hostname.
     # A second DNS lookup cannot redirect an image-result request to a private service.
     conn._create_connection=lambda address, timeout, source_address=None: socket.create_connection(

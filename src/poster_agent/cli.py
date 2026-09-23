@@ -246,6 +246,25 @@ def parser():
     p.add_argument("--version",action="version",version=__version__)
     p.add_argument("--root",type=Path,default=Path.cwd(),help="Clone-local configuration root; never auto-read other agents' config")
     sub=p.add_subparsers(dest="command",required=True)
+    c=sub.add_parser("studio",help="Start the local Yunwu image-only poster workbench")
+    c.add_argument("--host",default="127.0.0.1"); c.add_argument("--port",type=int,default=8765)
+    c=sub.add_parser("food-pilot-init")
+    c.add_argument("--source",type=Path,required=True); c.add_argument("--brief",type=Path,required=True)
+    c.add_argument("--workspace",type=Path,required=True)
+    c=sub.add_parser("food-pilot-render")
+    c.add_argument("job",type=Path); c.add_argument("--stage",choices=["A","primary","editorial"],required=True)
+    c.add_argument("--prompt",type=Path,required=True); c.add_argument("--execute",action="store_true")
+    c.add_argument("--max-calls",type=int,required=True)
+    c=sub.add_parser("food-pilot-download")
+    c.add_argument("job",type=Path); c.add_argument("--stage",choices=["A","primary","editorial"],required=True)
+    c=sub.add_parser("food-pilot-normalize-canvas")
+    c.add_argument("job",type=Path); c.add_argument("--stage",choices=["A","primary","editorial"],required=True)
+    c=sub.add_parser("food-pilot-review")
+    c.add_argument("job",type=Path); c.add_argument("--stage",choices=["A","primary","editorial"],required=True)
+    c.add_argument("--report",type=Path,required=True)
+    c=sub.add_parser("food-pilot-select")
+    c.add_argument("job",type=Path); c.add_argument("--winner",choices=["primary","editorial"],required=True)
+    c.add_argument("--report",type=Path,required=True)
     c=sub.add_parser("configure")
     c.add_argument("--provider",choices=[*PRESETS,"custom"],default="yunwu")
     c.add_argument("--base-url")
@@ -279,10 +298,22 @@ def parser():
 
 def dispatch(a):
     a.root=a.root.resolve()
+    if a.command=="studio":
+        from .studio import serve
+        serve(a.root,a.host,a.port)
+        return 0
     if hasattr(a,"job"):
         require(a.job.is_dir() and not a.job.is_symlink(),"Job directory missing or symlink")
         a.job=a.job.resolve()
-    if a.command=="configure": setup(a)
+    if a.command.startswith("food-pilot-"):
+        from . import food_pilot
+        if a.command=="food-pilot-init": show(food_pilot.initialize(a.source,a.brief,a.workspace.resolve()))
+        elif a.command=="food-pilot-render": show(food_pilot.render(a.job,a.root,a.stage,a.prompt,a.execute,a.max_calls))
+        elif a.command=="food-pilot-download": show(food_pilot.download(a.job,a.root,a.stage))
+        elif a.command=="food-pilot-normalize-canvas": show(food_pilot.normalize_canvas(a.job,a.stage))
+        elif a.command=="food-pilot-review": show(food_pilot.review(a.job,a.stage,a.report))
+        elif a.command=="food-pilot-select": show(food_pilot.select(a.job,a.winner,a.report))
+    elif a.command=="configure": setup(a)
     elif a.command=="doctor": return doctor(a)
     elif a.command=="init": show({"job":str(create_job(a.brief.resolve(),a.workspace.resolve())),"status":"DRAFT"})
     elif a.command in {"run","plan"}:
