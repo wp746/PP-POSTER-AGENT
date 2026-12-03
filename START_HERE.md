@@ -6,6 +6,7 @@
 
 ```text
 请接手当前目录的 PP-POSTER-AGENT。先读 AGENTS.md、README.md、docs/IMPLEMENTATION-STATUS.md 和 prompts/POSTER-AGENT.md。
+遇到 P01–P27 或 AUTO 创意海报任务，先读取 styles/STYLE-REGISTRY.json 与 styles/GLOBAL-ROUTER.md；按全局语义匹配、内部机制匹配、独立艺术指导及双重QC合同执行。默认一种风格三张，手选编号和用户指定数量/比例优先。P22 是手绘寓言，暂不归类的美食衬线风格不进入 AUTO。当前工作台/CLI 未自动接入该注册表，宿主须显式读取并编译；不得宣称运行时已集成。
 先确认你能读写文件、执行 Python 3.10+、查看真实图片。用隔离环境安装，不读取其它项目或宿主全局配置中的 Key。
 运行 poster studio，通过本地网页只配置云雾图像接口与实际 image2.5 模型 ID；已有本副本 Key 直接使用，不在聊天或命令参数里粘贴 Key，不要求额外视觉模型。
 分别报告本地工作台、模型列表与真实回图状态；配置成功不等于生图成功，不出无业务意义的测试图。
